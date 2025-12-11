@@ -5,6 +5,7 @@ sys.path.append("..")
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches          
+from IPython.display import display, clear_output
 
 class GridWorld():
 
@@ -22,7 +23,7 @@ class GridWorld():
         self.agent_state = start_state
         self.action_space = [(0, 1), (1, 0), (0, -1), (-1, 0), (0, 0)]  # down, right, up, left, stay       
         self.reward_target = 1
-        self.reward_forbidden = -10
+        self.reward_forbidden = -1
         self.reward_step = 0
         self.reward_edge = -1
 
@@ -94,10 +95,11 @@ class GridWorld():
         return state == self.target_state
     
 
-    def render(self, animation_interval=2, with_traj=True):
+    def render(self, animation_interval=0, with_traj=True):
         if self.canvas is None:
             plt.ion()                             
-            self.canvas, self.ax = plt.subplots()   
+            self.canvas, self.ax = plt.subplots() 
+            plt.close(self.canvas)  
             self.ax.set_xlim(-0.5, self.env_size[0] - 0.5)
             self.ax.set_ylim(-0.5, self.env_size[1] - 0.5)
             self.ax.xaxis.set_ticks(np.arange(-0.5, self.env_size[0], 1))     
@@ -131,8 +133,10 @@ class GridWorld():
             traj_x, traj_y = zip(*self.traj)         
             self.traj_obj.set_data(traj_x, traj_y)
 
-        plt.draw()
-        plt.pause(animation_interval)
+        # plt.draw()
+        clear_output(wait=True)
+        display(self.canvas)
+        # plt.pause(animation_interval)
 
  
     def add_policy(self, policy_matrix):                  
